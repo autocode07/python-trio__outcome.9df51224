@@ -15,11 +15,8 @@ def capture(sync_fn, *args, **kwargs):
       Either a :class:`Value` or :class:`Error` as appropriate.
 
     """
-    # _sync.capture references ErrorBase and ValueBase
-    try:
-        return Value(sync_fn(*args, **kwargs))
-    except BaseException as exc:
-        return Error(exc)
+    """TODO: Implement this function"""
+    pass
 
 
 async def acapture(async_fn, *args, **kwargs):

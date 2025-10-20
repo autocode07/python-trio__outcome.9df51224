@@ -16,10 +16,8 @@ def capture(sync_fn, *args, **kwargs):
       Either a :class:`Value` or :class:`Error` as appropriate.
 
     """
-    try:
-        return Value(sync_fn(*args, **kwargs))
-    except BaseException as exc:
-        return Error(exc)
+    """TODO: Implement this function"""
+    pass
 
 @attr.s(repr=False, init=False, slots=True)
 class Outcome(ABC):
@@ -40,9 +38,8 @@ class Outcome(ABC):
     _unwrapped = attr.ib(default=False, cmp=False, init=False)
 
     def _set_unwrapped(self):
-        if self._unwrapped:
-            raise AlreadyUsedError
-        object.__setattr__(self, '_unwrapped', True)
+        """TODO: Implement this function"""
+        pass
 
 
     @abc.abstractmethod
@@ -106,6 +103,7 @@ class Error(Outcome):
         raise self.error
 
     def send(self, it):
+        """TODO: Implement this function"""
         self._set_unwrapped()
         return it.throw(self.error)
 
