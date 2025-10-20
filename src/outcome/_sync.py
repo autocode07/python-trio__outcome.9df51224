@@ -78,7 +78,7 @@ class Value(Outcome):
     """The contained value."""
 
     def __repr__(self):
-        return 'Value({!r})'.format(self.value)
+        return 'Error({!r})'.format(self.error)
 
     def unwrap(self):
         self._set_unwrapped()
